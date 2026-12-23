@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILM VA OLAM | Ilmiy maqolalar portali</title>
+    <meta name="description" content="ILM VA OLAM — fan, texnologiya, tabiat va koinot haqidagi ilmiy maqolalar portali. O'zbek, rus va ingliz tillarida.">
+    <meta name="theme-color" content="#080d18">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ILM VA OLAM | Ilmiy maqolalar portali">
+    <meta property="og:description" content="Fan, texnologiya, tabiat va koinot haqidagi eng qiziqarli ilmiy maqolalar bir joyda.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Kunduzgi rejimni sahifa yuklanguncha qo'llash (miltilashning oldini olish) -->
+    <script>
+        try {
+            if (localStorage.getItem("siteTheme") === "light") {
+                document.documentElement.classList.add("light");
+            }
+        } catch (e) { /* localStorage mavjud bo'lmasa ham sayt ishlashda davom etadi */ }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-atom"></i></span>
+                <span>ILM <b>VA OLAM</b></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" data-i18n="home">Bosh sahifa</a>
+                <a href="#articles" data-i18n="articles">Maqolalar</a>
+                <a href="#categories" data-i18n="categories">Kategoriyalar</a>
+                <a href="#about" data-i18n="about">Biz haqimizda</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn fav-filter-btn" id="favFilterBtn" aria-label="Sevimlilar" aria-pressed="false">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="fav-badge" id="favBadge" hidden>0</span>
+                </button>
+
+                <select id="languageSelect" aria-label="Tilni tanlash">
+                    <option value="uz">UZ</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+
+                <button class="icon-btn" id="themeBtn" aria-label="Rejimni almashtirish">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-glow"></div>
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <div class="eyebrow">
+                        <span class="live-dot"></span>
+                        <span data-i18n="eyebrow">ILM OLAMI SIZNI KUTMOQDA</span>
+                    </div>
+
+                    <h1 data-i18n="heroTitle">
+                        Bilim bilan <span>kelajakni</span> kashf eting.
+                    </h1>
+
+                    <p data-i18n="heroDesc">
+                        Fan, texnologiya, tabiat va koinot haqidagi
+                        eng qiziqarli ilmiy maqolalar bir joyda.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#articles" class="btn-primary">
+                            <span data-i18n="explore">Maqolalarni o‘qish</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#categories" class="btn-outline" data-i18n="discover">
+                            Yo‘nalishlarni ko‘rish
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <h3 id="statArticles">0</h3>
+                            <p data-i18n="stat1">Maqolalar</p>
+                        </div>
+                        <div>
+                            <h3 id="statCategories">0</h3>
+                            <p data-i18n="stat2">Yo‘nalishlar</p>
+                        </div>
+                        <div>
+                            <h3 id="statLanguages">0</h3>
+                            <p data-i18n="stat3">Tillar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000" alt="Yer sayyorasi va koinot">
+                    <div class="image-label">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <div>
+                            <strong data-i18n="heroImageTitle">Koinotni kashf eting</strong>
+                            <small data-i18n="heroImageDesc">Bilim chegarasizdir</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section" id="categories">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label" data-i18n="sectionLabel">BILIM OLAMI</span>
+                        <h2 data-i18n="categoryTitle">Kategoriyalar</h2>
+                    </div>
+                    <p data-i18n="categoryDesc">O‘zingizga qiziqarli yo‘nalishni tanlang.</p>
+                </div>
+
+                <div class="category-grid">
+                    <button class="category-card active" data-category="all">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span data-i18n="all">Barchasi</span>
+                        <small class="cat-count" data-count-for="all"></small>
+                    </button>
+                    <button class="category-card" data-category="science">
+                        <i class="fa-solid fa-flask"></i>
+                        <span data-i18n="science">Ilm-fan</span>
+                        <small class="cat-count" data-count-for="science"></small>
+                    </button>
+                    <button class="category-card" data-category="technology">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span data-i18n="technology">Texnologiya</span>
+                        <small class="cat-count" data-count-for="technology"></small>
+                    </button>
+                    <button class="category-card" data-category="space">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span data-i18n="space">Koinot</span>
+                        <small class="cat-count" data-count-for="space"></small>
+                    </button>
+                    <button class="category-card" data-category="nature">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span data-i18n="nature">Tabiat</span>
+                        <small class="cat-count" data-count-for="nature"></small>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARTICLES -->
+        <section class="section articles-section" id="articles">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label" data-i18n="latest">YANGI MA'LUMOTLAR</span>
+                        <h2 data-i18n="latestTitle">So‘nggi maqolalar</h2>
+                    </div>
+
+                    <div class="articles-tools">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Maqola qidirish...">
+                        </div>
+                        <select id="sortSelect" class="sort-select" aria-label="Saralash">
+                            <option value="new" data-i18n="sortNew">Eng yangilari</option>
+                            <option value="short" data-i18n="sortShort">Tez o‘qiladigani</option>
+                            <option value="az" data-i18n="sortAz">Sarlavha (A–Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="results-count" id="resultsCount"></p>
+
+                <div class="articles-grid" id="articlesGrid"></div>
+
+                <div id="noResults" class="no-results" hidden>
+                    <p id="noResultsText">Maqolalar topilmadi.</p>
+                    <button type="button" class="btn-outline reset-btn" id="resetFilters" data-i18n="resetFilters">Filtrlarni tozalash</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+            <div class="container about-content">
+                <div class="about-icon"><i class="fa-solid fa-atom"></i></div>
+                <span class="section-label" data-i18n="aboutLabel">BIZNING MAQSADIMIZ</span>
+                <h2 data-i18n="aboutTitle">Bilim — eng katta boylik.</h2>
+                <p data-i18n="aboutDesc">
+                    ILM VA OLAM — ilmiy bilimlarni sodda va ommabop shaklda
+                    taqdim etishga mo‘ljallangan axborot portali.
+                </p>
+
+                <h3 class="newsletter-title" data-i18n="newsletterTitle">Yangi maqolalardan xabardor bo‘ling</h3>
+                <p class="newsletter-desc" data-i18n="newsletterDesc">Elektron pochtangizni yozing — yangi ilmiy maqolalar chiqqanda xabar beramiz.</p>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <input type="email" id="newsletterEmail" placeholder="Elektron pochtangiz" autocomplete="email">
+                    <button type="submit" class="btn-primary" data-i18n="newsletterBtn">Obuna bo‘lish</button>
+                </form>
+                <p class="newsletter-msg" id="newsletterMsg" role="status"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-atom"></i></span>
+                <span>ILM <b>VA OLAM</b></span>
+            </a>
+            <p id="footerText">© 2026 ILM VA OLAM. Barcha huquqlar himoyalangan.</p>
+            <a href="#home" class="top-link" aria-label="Yuqoriga"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Yuqoriga qaytish">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- jQuery (lokal) -->
+    <script src="jquery.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILM VA OLAM | Maqola</title>
+    <meta name="description" content="ILM VA OLAM — ilmiy maqola sahifasi. Fan, texnologiya, tabiat va koinot haqidagi maqolalar.">
+    <meta name="theme-color" content="#080d18">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ILM VA OLAM | Maqola">
+    <meta property="og:description" content="Fan, texnologiya, tabiat va koinot haqidagi ilmiy maqolalar bir joyda.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Kunduzgi rejimni sahifa yuklanguncha qo'llash (miltilashning oldini olish) -->
+    <script>
+        try {
+            if (localStorage.getItem("siteTheme") === "light") {
+                document.documentElement.classList.add("light");
+            }
+        } catch (e) { /* localStorage mavjud bo'lmasa ham sayt ishlashda davom etadi */ }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <header class="header">
+        <div class="container nav">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-atom"></i>
+                </span>
+                <span>ILM <b>VA OLAM</b></span>
+            </a>
+
+            <div class="nav-actions">
+                <select id="languageSelect" aria-label="Tilni tanlash">
+                    <option value="uz">UZ</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+
+                <button class="icon-btn" id="themeBtn" aria-label="Rejimni almashtirish">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="article-page">
+
+        <div class="container">
+
+            <a href="index.html#articles" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span data-i18n="backAll">Barcha maqolalar</span>
+            </a>
+
+            <!-- Maqola topilmaganda ko'rsatiladigan blok -->
+            <div id="notFound" class="no-results" hidden>
+                <h1 data-i18n="notFound">Maqola topilmadi</h1>
+                <p data-i18n="notFoundDesc">Kechirasiz, siz qidirgan maqola mavjud emas yoki o‘chirilgan.</p>
+                <a href="index.html" class="btn-primary not-found-btn">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="goHome">Bosh sahifaga qaytish</span>
+                </a>
+            </div>
+
+            <article class="article-details" id="articleDetails">
+
+                <span class="detail-category" id="articleCategory">
+                    Koinot
+                </span>
+
+                <h1 id="articleTitle">
+                    Maqola sarlavhasi
+                </h1>
+
+                <div class="detail-info">
+
+                    <span>
+                        <i class="fa-solid fa-user"></i>
+                        <span id="authorText">ILM VA OLAM tahririyati</span>
+                    </span>
+
+                    <span>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="articleDate">09.12.2026</span>
+                    </span>
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="readingTime">5 daqiqa</span>
+                    </span>
+
+                </div>
+
+                <img
+                    alt="Maqola rasmi"
+                    class="detail-image"
+                    id="articleImage"
+                >
+
+                <div class="article-body">
+
+                    <p class="article-intro" id="articleIntro"></p>
+
+                    <div id="articleContent"></div>
+
+                </div>
+
+                <div class="share-row">
+                    <button type="button" class="share-btn" id="articleFavBtn" aria-pressed="false">
+                        <i class="fa-regular fa-heart"></i>
+                        <span data-i18n="articleFav">Sevimlilarga qo‘shish</span>
+                    </button>
+                    <button type="button" class="share-btn" id="copyLinkBtn">
+                        <i class="fa-solid fa-link"></i>
+                        <span data-i18n="copyLink">Havolani nusxalash</span>
+                    </button>
+                    <a class="share-btn" id="shareTelegram" href="#" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span data-i18n="share">Ulashish</span>
+                    </a>
+                </div>
+
+                <nav class="article-nav" aria-label="Maqolalar navigatsiyasi">
+                    <a href="#" class="article-nav-link" id="prevArticleLink" hidden>
+                        <span class="nav-label"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="prevArticle">Oldingi maqola</span></span>
+                        <span class="nav-title" id="prevArticleTitle"></span>
+                    </a>
+                    <a href="#" class="article-nav-link next" id="nextArticleLink" hidden>
+                        <span class="nav-label"><span data-i18n="nextArticle">Keyingi maqola</span> <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="nav-title" id="nextArticleTitle"></span>
+                    </a>
+                </nav>
+
+                <div class="article-bottom">
+                    <a href="index.html#articles" class="btn-primary">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span data-i18n="backBottom">Maqolalarga qaytish</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <section class="related-section" id="relatedSection" hidden>
+                <span class="section-label" data-i18n="latest">YANGI MA'LUMOTLAR</span>
+                <h2 data-i18n="relatedTitle">O‘xshash maqolalar</h2>
+                <div class="articles-grid" id="relatedGrid"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-atom"></i>
+                </span>
+                <span>ILM <b>VA OLAM</b></span>
+            </a>
+
+            <p id="footerText">© 2026 ILM VA OLAM</p>
+
+            <a href="#" class="top-link" id="footerTopLink" aria-label="Yuqoriga">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+
+        </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Yuqoriga qaytish">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="jquery.js"></script>
+    <script src="data.js"></script>
+    <script src="article.js"></script>
+
+</body>
+</html>
